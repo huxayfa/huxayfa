@@ -6,7 +6,7 @@ from html import escape
 # ---------- EDIT THIS ----------
 CONTACT = {"Email": "", "LinkedIn": "", "Discord": "", "Website": ""}  # empty = hidden
 SECTIONS = [
-  ("", [("Status", "Building things that don't exist yet"), ("Role", "Solo Systems Engineer"),
+  ("About", [("Status", "Building things that don't exist yet"), ("Role", "Solo Systems Engineer"),
         ("Lab", "Founder, Xylvanthrex Labs"), ("Age", "19"), ("Location", "Karachi, PK (UTC+05:00)"),
         ("OS", "Arch Linux (X11)")]),
   ("Stack", [("Languages", "Rust, JavaScript, SQL"), ("Frontend", "React, Vite, Tailwind"),
@@ -62,6 +62,16 @@ def person():
     # nose, mouth, jaw
     d.line([(366,430),(350,515),(382,522)], fill=60, width=18, joint="curve")
     d.arc((305,520,421,592), 30, 150, fill=0, width=20); d.arc((330,575,396,620), 40, 140, fill=130, width=8)
+    # hair strands, hoodie folds, rim light
+    import random
+    rnd = random.Random(3)
+    for _ in range(70):
+        x, y = rnd.randint(225, 510), rnd.randint(115, 270)
+        d.line([(x, y), (x + rnd.randint(18, 55), y - rnd.randint(5, 30))], fill=rnd.choice([30, 55, 135, 170]), width=5)
+    for pts, t in ([[(120,930),(175,1000),(165,1136)], 55], [[(606,930),(551,1000),(561,1136)], 45],
+                   [[(250,890),(285,990),(270,1136)], 175], [[(476,890),(441,990),(456,1136)], 65],
+                   [[(20,935),(100,826),(250,734)], 235], [[(476,734),(626,826),(706,935)], 165]):
+        d.line(pts, fill=t, width=13, joint="curve")
     # headphones
     for box, t in (((150,75,576,520), 215),):
         d.arc(box, 180, 360, fill=t, width=34); m.arc(box, 180, 360, fill=255, width=34)
@@ -71,34 +81,45 @@ def person():
         d.line([(x0+41,400),(x0+41,480)], fill=255, width=10)
     return img, mask
 
-def draw_art(fg, dark, H):
-    from PIL import Image, ImageOps
-    cols, rows = 74, 62
+def draw_art(dark, H):
+    from PIL import Image, ImageOps, ImageFilter, ImageChops
+    cols, rows, cw, lh = 108, 96, 3.45, 5.8
     if os.path.exists("avatar.jpg"):
-        img = ImageOps.autocontrast(ImageOps.exif_transpose(Image.open("avatar.jpg")).convert("L"))
-        img = ImageOps.fit(img, (726, 1066))
+        img = ImageOps.autocontrast(ImageOps.exif_transpose(Image.open("avatar.jpg")).convert("L"), cutoff=1)
+        img = ImageOps.fit(img, (726, 1082))
         mask = Image.new("L", img.size, 255)
     else:
         img, mask = person()
-        img, mask = img.crop((0, 40, 726, 1136)), mask.crop((0, 40, 726, 1136))
-    img, mask = img.resize((cols, rows), Image.LANCZOS), mask.resize((cols, rows))
-    ramp = "  .:-=+*oxO#%@"
-    stops = [(255,120,185),(180,135,255),(95,180,255),(80,225,210)] if dark else [(185,25,105),(105,45,195),(20,85,195),(0,125,115)]
-    top = (H - 34 - rows*8.6) / 2
-    out = ['<g font-size="9.4" font-weight="bold" text-anchor="middle">']
+        img, mask = img.crop((0, 54, 726, 1136)), mask.crop((0, 54, 726, 1136))
+    img = img.filter(ImageFilter.UnsharpMask(radius=10, percent=90, threshold=2))
+    small = img.resize((cols, rows), Image.LANCZOS)
+    m = mask.resize((cols, rows), Image.LANCZOS)
+    edge = mask.filter(ImageFilter.FIND_EDGES)
+    edge = edge.filter(ImageFilter.MaxFilter(5)).resize((cols, rows), Image.BOX)
+    ramp = " .`:-~=+*cxoX#%&8B@"
+    greys = ["#6e7681", "#9aa4af", "#c9d1d9", "#ffffff"] if dark else ["#8c959f", "#656d76", "#3d444d", "#0d1117"]
+    top = 40 + (H - 40 - 40 - rows*lh) / 2
+    out = ['<g font-size="5.9" font-weight="bold">']
     for r in range(rows):
-        t = r / rows * (len(stops) - 1)
-        i, f = int(t), t - int(t)
-        col = "#%02x%02x%02x" % tuple(int(a + (b - a)*f) for a, b in zip(stops[i], stops[i+1]))
+        line, last = "", None
         for c in range(cols):
-            if mask.getpixel((c, r)) < 110:
-                continue
-            lum = img.getpixel((c, r)) / 255
-            ch = ramp[int((lum if dark else 1 - lum) * (len(ramp) - 1))]
-            out.append(f'<text x="{14 + (c+.5)*4.9:.1f}" y="{top + (r+.8)*8.6:.1f}" fill="{col}">{ch}</text>')
+            ch, col = " ", last or greys[0]
+            if m.getpixel((c, r)) > 110:
+                lum = small.getpixel((c, r)) / 255
+                e = min(1, edge.getpixel((c, r)) / 110)
+                ink = lum ** 1.15 if dark else (1 - lum) ** 0.9
+                ink = min(1, max(ink, e * .8) + (.05 if dark else .03))
+                ch = ramp[int(ink * (len(ramp) - 1))]
+                col = greys[min(3, int(ink * 4))]
+            if col != last:
+                line += ("</tspan>" if last else "") + f'<tspan fill="{col}">'
+                last = col
+            line += escape(ch)
+        out.append(f'<text x="18" y="{top + (r+1)*lh:.1f}" textLength="{cols*cw:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{line}</tspan></text>')
     out.append("</g>")
-    out.append(f'<text x="195" y="{H-22}" text-anchor="middle" fill="{fg}" letter-spacing="6">XYLVANTHREX LABS</text>')
+    out.append(f'<text x="204" y="{H-20}" text-anchor="middle" fill="{greys[3]}" font-weight="bold" letter-spacing="7">XYLVANTHREX LABS</text>')
     return out
+
 # -------------------------------
 
 def api(url, body=None):
@@ -143,31 +164,37 @@ def stats(user):
             ("Commits (1y)", f"{u['contributionsCollection']['totalCommitContributions']:,}"),
             ("Lines", loc)]
 
-DARK = ("#161b22", "#c9d1d9", "#d2a8ff", "#a5d6ff", "#484f58")
+DARK = ("#0d1117", "#f0f6fc", "#8b949e", "#e6edf3", "#30363d")
+LIGHT = ("#ffffff", "#0d1117", "#57606a", "#1f2328", "#d0d7de")
 
 def render(user, sections, theme):
-    bg, fg, key, val, dim = theme
-    W, RX, COLS, LH = 1000, 390, 62, 20
-    rows = [("head", f"{user}@github")]
+    bg, fg, key, val, line = theme
+    W, RX, TW, COLS, LH = 1000, 418, 560, 60, 20
+    rows = []
     for title, items in sections:
         if title:
-            rows += [("gap", ""), ("head", "- " + title)]
+            rows += [("gap", ""), ("head", title.upper())]
         rows += [("kv", kv) for kv in items]
-    H = len(rows) * LH + 40
+    H = len(rows) * LH + 84
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-           f'font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" font-size="15">',
-           f'<rect width="{W}" height="{H}" rx="14" fill="{bg}"/>']
-    out += draw_art(fg, theme == DARK, H)
+           f'font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" font-size="14.5">',
+           f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="{bg}" stroke="{line}" stroke-width="2"/>',
+           f'<path d="M1 36H{W-1}M400 36V{H-1}" stroke="{line}" stroke-width="1.5"/>']
+    for i in range(3):
+        out.append(f'<circle cx="{22 + i*18}" cy="19" r="5" fill="{key}" opacity="{1 - i*.3}"/>')
+    out.append(f'<text x="{W/2}" y="24" text-anchor="middle" fill="{key}">{escape(user)}@github: ~</text>')
+    out += draw_art(theme == DARK, H)
     for i, (kind, data) in enumerate(rows):
-        y = 30 + i * LH
+        y = 64 + i * LH
         if kind == "head":
-            text = escape(data + " " + "─" * (COLS - len(data) - 1))
-            out.append(f'<text x="{RX}" y="{y}" fill="{fg}" textLength="588" lengthAdjust="spacingAndGlyphs">{text}</text>')
+            out.append(f'<text x="{RX}" y="{y}" fill="{fg}" font-weight="bold" letter-spacing="3">{escape(data)}</text>')
+            start = RX + len(data) * 11.8 + 10
+            out.append(f'<path d="M{start:.0f} {y-5}H{RX+TW}" stroke="{line}" stroke-width="1.5"/>')
         elif kind == "kv":
             k, v = data
-            dots = "." * max(2, COLS - len(k) - len(v) - 5)
-            out.append(f'<text x="{RX}" y="{y}" textLength="588" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
-                       f'<tspan fill="{key}">. {escape(k)}:</tspan><tspan fill="{dim}"> {dots} </tspan>'
+            dots = "." * max(2, COLS - len(k) - len(v) - 3)
+            out.append(f'<text x="{RX}" y="{y}" textLength="{TW}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
+                       f'<tspan fill="{key}">{escape(k)}</tspan><tspan fill="{line}"> {dots} </tspan>'
                        f'<tspan fill="{val}">{escape(v)}</tspan></text>')
     return "\n".join(out + ["</svg>"])
 
@@ -179,8 +206,7 @@ def main():
         sections.append(("Contact", contact))
     if os.environ.get("GITHUB_TOKEN"):
         sections.append(("GitHub Stats", stats(user)))
-    themes = {"dark_mode.svg": DARK,
-              "light_mode.svg": ("#f6f8fa", "#24292f", "#8250df", "#0a3069", "#afb8c1")}
+    themes = {"dark_mode.svg": DARK, "light_mode.svg": LIGHT}
     for name, theme in themes.items():
         with open(name, "w", encoding="utf-8") as f:
             f.write(render(user, sections, theme))
