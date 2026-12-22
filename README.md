@@ -1,54 +1,39 @@
- <div align="center">
+# Huzaifa
 
-# `huxayfa`
+**Systems engineer. I build, benchmark and report.**
 
-`INDEPENDENT SYSTEMS RESEARCHER` · `DEEP-TECH BUILDER`
+I work across the stack, from computer architecture and operating systems to distributed systems, security and AI. The question I care about most: **how much of an AI system’s intelligence should come from the model, and how much from deterministic software around it?**
 
-</div>
+## What I’m building
 
-```text
-huxayfa@github
-────────────────────────────────────────────
+### SME: a coding and systems-design workspace
+A web-based workspace built on a **40/60 thesis**: the model supplies 40% of the intelligence, and deterministic tooling supplies 60% through static analyzers, exception systems and design validators. The split is enforced as an invariant in code.
 
-  Status       : ● Researching
-  Role         : Systems Researcher
-  Domain       : Computer Science
-  Focus        : Advanced Computing
+`Next:` measuring what the model actually contributes, and feeding execution results back into complexity estimates.
 
-  Research
-  ──────────────────────────────────────────
-  Architecture : Computer Architecture
-  Kernel       : Operating Systems
-  Compilers    : Programming Languages
-  Systems      : Distributed Computing
-  Intelligence : Artificial Intelligence
-  Frontier     : Quantum Computing
+### Truvornex: a local economic operating system
+Infrastructure that connects needs to capabilities through a graph, with an agent (Simon) as its control surface. It is being built in staged versions, with one backend designed to serve any client.
 
-  Interests
-  ──────────────────────────────────────────
-  AI           : AI Systems & Infrastructure
-  Security     : Systems & Cybersecurity
-  Computing    : High-Performance Computing
-  Engineering  : Software & Infrastructure
+`Focus:` graph data model, matching, trust scoring and fault isolation.
 
-  Philosophy
-  ──────────────────────────────────────────
-  Understand   : First Principles
-  Investigate  : System Internals
-  Experiment   : Build & Measure
-  Improve      : Iterate & Optimize
+### Truvornex Foundry: machine-intelligence research
+An independent research institution. Its founding manuscript, *The Intelligence Frontier*, sets out a research agenda. Results will be published as they are earned.
 
-  GitHub
-  ──────────────────────────────────────────
-  Profile      : github.com/huxayfa
-  Repositories : github.com/huxayfa?tab=repositories
+## How I work
 
-────────────────────────────────────────────
-  // Think deeply. Build systematically.
-```
+- **Invariants before features.** If a property matters, the code should enforce it.
+- **Measure before claiming.** A benchmark beats an adjective.
+- **Deterministic where possible, probabilistic where necessary.**
+- **Failure is a design input.** A breach or crash in one part should stay there.
 
-<div align="center">
+## Interests
 
-[GitHub](https://github.com/huxayfa) · [Repositories](https://github.com/huxayfa?tab=repositories)
+`Systems architecture` · `OS internals` · `Compilers` · `Distributed systems` · `Storage engines` · `AI infrastructure` · `Security` · `Quantum technologies`
 
-</div>
+## Get in touch
+
+I’m open to remote systems engineering roles and serious research collaboration.
+
+<!-- Add your links, then remove these comment markers.
+[LinkedIn](https://linkedin.com/in/YOUR-HANDLE) · [YouTube](https://youtube.com/@YOUR-CHANNEL) · [Email](mailto:you@example.com)
+-->
