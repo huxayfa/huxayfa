@@ -138,9 +138,9 @@
 <text x="418" y="684" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Speaks</tspan><tspan fill="#d0d7de"> ...................................... </tspan><tspan fill="#1f2328">English, Urdu</tspan></text>
 <text x="418" y="724" fill="#0d1117" font-weight="bold" letter-spacing="3">GITHUB STATS</text>
 <path d="M570 719H978" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="418" y="744" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Repos</tspan><tspan fill="#d0d7de"> .................................................. </tspan><tspan fill="#1f2328">16</tspan></text>
+<text x="418" y="744" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Repos</tspan><tspan fill="#d0d7de"> .................................................. </tspan><tspan fill="#1f2328">19</tspan></text>
 <text x="418" y="764" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Stars</tspan><tspan fill="#d0d7de"> ................................................... </tspan><tspan fill="#1f2328">3</tspan></text>
 <text x="418" y="784" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Followers</tspan><tspan fill="#d0d7de"> .............................................. </tspan><tspan fill="#1f2328">11</tspan></text>
-<text x="418" y="804" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Commits (1y)</tspan><tspan fill="#d0d7de"> .......................................... </tspan><tspan fill="#1f2328">111</tspan></text>
-<text x="418" y="824" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Lines</tspan><tspan fill="#d0d7de"> ................................... </tspan><tspan fill="#1f2328">+176,339 / -7,404</tspan></text>
+<text x="418" y="804" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Commits (1y)</tspan><tspan fill="#d0d7de"> .......................................... </tspan><tspan fill="#1f2328">129</tspan></text>
+<text x="418" y="824" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#57606a">Lines</tspan><tspan fill="#d0d7de"> ................................... </tspan><tspan fill="#1f2328">+209,244 / -7,742</tspan></text>
 </svg>
